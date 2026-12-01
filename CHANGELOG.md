@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.18.5](https://github.com/johncarmack1984/lux/compare/v1.18.4...v1.18.5) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** clear 2 RustSec findings (sha2) ([#379](https://github.com/johncarmack1984/lux/issues/379)) ([f008975](https://github.com/johncarmack1984/lux/commit/f008975ce5e1f9948e6e48934dc256a6c2e20707))
+* **deps:** clear RUSTSEC-2026-0592 (url 2.5.8 -&gt; 2.5.9) ([#373](https://github.com/johncarmack1984/lux/issues/373)) ([3e54f6f](https://github.com/johncarmack1984/lux/commit/3e54f6f9c2e9efaadee361419c93144549e0ec51))
+* **deps:** clear RUSTSEC-2026-0594 (cookie 0.18.1 -&gt; 0.18.3) ([#375](https://github.com/johncarmack1984/lux/issues/375)) ([b6c3983](https://github.com/johncarmack1984/lux/commit/b6c3983398cf08b9ab2548392a975e56442d11ea))
+* **deps:** clear RUSTSEC-2026-0620 (curve25519-dalek 5.0.0 -&gt; 5.1.0) ([#378](https://github.com/johncarmack1984/lux/issues/378)) ([b7ee011](https://github.com/johncarmack1984/lux/commit/b7ee01106a78468e2ac2670538274201faee8fc0))
+* **deps:** clear RUSTSEC-2026-0620 (jsonwebtoken 11 -&gt; 12) ([#380](https://github.com/johncarmack1984/lux/issues/380)) ([20c1d80](https://github.com/johncarmack1984/lux/commit/20c1d8043b46d197b34b1f64c0837c43df030a07))
+
 ## [1.18.4](https://github.com/johncarmack1984/lux/compare/v1.18.3...v1.18.4) (2026-11-03)
 
 
