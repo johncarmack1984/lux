@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.6](https://github.com/johncarmack1984/lux/compare/v1.18.5...v1.18.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** clear 1 RustSec findings (pin-project-lite) ([#382](https://github.com/johncarmack1984/lux/issues/382)) ([a09eeb6](https://github.com/johncarmack1984/lux/commit/a09eeb6ac9492c8f46ff1641d33d10171ac314c7))
+
 ## [1.18.5](https://github.com/johncarmack1984/lux/compare/v1.18.4...v1.18.5) (2026-12-01)
 
 
