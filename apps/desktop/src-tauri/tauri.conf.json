@@ -1,6 +1,6 @@
 {
   "productName": "lux",
-  "version": "1.18.5",
+  "version": "1.18.6",
   "identifier": "com.johncarmack.lux",
   "build": {
     "beforeBuildCommand": "bun run build",
