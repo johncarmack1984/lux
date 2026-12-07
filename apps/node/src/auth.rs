@@ -22,13 +22,13 @@ pub struct Tokens {
 async fn cognito_client(region: &str) -> Client {
     // Trust the bundled webpki roots rather than the platform native store —
     // a headless box may not even have ca-certificates installed. Crypto on
-    // ring, matching the process-default provider main() installs.
+    // aws-lc-rs, matching the process-default provider main() installs.
     let tls_ctx = tls::TlsContext::builder()
         .with_trust_store(tls::TrustStore::empty().with_pem_certificate(webpki_pem_bundle()))
         .build()
         .expect("build TLS context");
     let http_client = aws_smithy_http_client::Builder::new()
-        .tls_provider(tls::Provider::Rustls(CryptoMode::Ring))
+        .tls_provider(tls::Provider::Rustls(CryptoMode::AwsLc))
         .tls_context(tls_ctx)
         .build_https();
     let cfg = aws_config::defaults(BehaviorVersion::latest())

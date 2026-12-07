@@ -33,8 +33,8 @@ aws-sdk-secretsmanager = { version = "1", default-features = false, features = [
 # RS256 verify and ES256 client-secret signing with no C, no musl-static risk.
 jsonwebtoken = { version = "12", features = ["rust_crypto"] }
 reqwest = { workspace = true }
-# rustls with no baked-in crypto provider; main() installs ring as the process
-# default, sidestepping the aws-lc-rs C build that reqwest's `rustls` feature pulls.
+# rustls with no baked-in crypto provider; main() installs aws-lc-rs as the
+# process default.
 rustls = { workspace = true }
 sha2.workspace = true
 base64 = "0.23"

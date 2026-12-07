@@ -35,9 +35,9 @@ use crate::sink::Output;
 
 fn main() {
     logger(env_logger::Env::default().default_filter_or("info")).init();
-    // rumqttc's rustls has no baked-in crypto provider; install ring as the
-    // process default before any TLS happens (same as the Lambda services).
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    // rumqttc's rustls has no baked-in crypto provider; install aws-lc-rs as
+    // the process default before any TLS happens (same as the Lambda services).
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 
     if let Err(e) = dispatch() {
         eprintln!("error: {e}");

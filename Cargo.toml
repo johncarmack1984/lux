@@ -60,9 +60,9 @@ float_cmp_const = "warn"
 tokio = "1.52"
 # `default-https-client` is deliberately off. Every AWS client in this
 # workspace is built explicitly with aws-smithy-http-client on rustls 0.23
-# (ring), and the bundled default drags in hyper-rustls 0.24 -> rustls 0.21 ->
-# rustls-webpki 0.101 purely for a server-side TLS acceptor type nothing here
-# uses. The rest of aws-config's defaults are kept verbatim.
+# (aws-lc-rs), and the bundled default drags in hyper-rustls 0.24 -> rustls
+# 0.21 -> rustls-webpki 0.101 purely for a server-side TLS acceptor type
+# nothing here uses. The rest of aws-config's defaults are kept verbatim.
 aws-config = { version = "1", default-features = false, features = [
     "behavior-version-latest",
     "rt-tokio",
@@ -70,11 +70,14 @@ aws-config = { version = "1", default-features = false, features = [
     "sso",
 ] }
 # The client every service installs in place of that default.
-aws-smithy-http-client = { version = "1", features = ["rustls-ring"] }
+aws-smithy-http-client = { version = "1", features = ["rustls-aws-lc"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
-rustls = { version = "0.23", default-features = false, features = ["ring"] }
+# One crypto provider for every TLS client here: aws-lc-rs, which offers
+# X25519MLKEM768 (post-quantum hybrid) key exchange first. rustls 0.23.48
+# deprecated its ring provider for having no post-quantum algorithms.
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }
 lambda_http = "1.2"

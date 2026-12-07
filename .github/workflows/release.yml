@@ -642,9 +642,10 @@ jobs:
       # Static musl binaries: fully self-contained, so there is no glibc-version
       # question on provided.al2023 at all — no cargo-lambda, no zig, just the
       # same cargo the test gate uses, plus the musl target and musl-gcc for
-      # ring's C bits. Everything is pure Rust + ring, musl's happy path; if a
-      # C-heavy dependency ever lands, revisit (that's the honest trigger for a
-      # container-image build).
+      # aws-lc-sys (rustls's crypto provider), the one C-heavy dependency. It
+      # builds static with musl-gcc alone, as lux-node's musl builds already do;
+      # if a dependency ever needs more than that, revisit (that's the honest
+      # trigger for a container-image build).
       - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30 # stable branch
         with:
           targets: x86_64-unknown-linux-musl

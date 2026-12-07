@@ -810,14 +810,14 @@ pub(crate) use lux_engine::tls::webpki_pem_bundle;
 
 async fn cognito_client(region: &str) -> Client {
     // Trust the bundled webpki roots rather than the platform native store
-    // (which is unreadable on iOS). Crypto stays on ring, matching the app's
-    // process-default provider.
+    // (which is unreadable on iOS). Crypto stays on aws-lc-rs, matching the
+    // app's process-default provider.
     let tls_ctx = tls::TlsContext::builder()
         .with_trust_store(tls::TrustStore::empty().with_pem_certificate(webpki_pem_bundle()))
         .build()
         .expect("build TLS context");
     let http_client = aws_smithy_http_client::Builder::new()
-        .tls_provider(tls::Provider::Rustls(CryptoMode::Ring))
+        .tls_provider(tls::Provider::Rustls(CryptoMode::AwsLc))
         .tls_context(tls_ctx)
         .build_https();
     let cfg = aws_config::defaults(BehaviorVersion::latest())

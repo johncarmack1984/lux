@@ -28,8 +28,8 @@ reqwest = { workspace = true }
 env_logger = "0.11"
 rpassword = "7"
 rumqttc = { version = "0.25", features = ["websocket"] }
-# rumqttc pulls rustls with no baked-in crypto provider; main() installs ring
-# as the process default (same as the Lambda services).
+# rumqttc pulls rustls with no baked-in crypto provider; main() installs
+# aws-lc-rs as the process default (same as the Lambda services).
 rustls = { workspace = true }
 serde = { workspace = true }
 serde_json.workspace = true

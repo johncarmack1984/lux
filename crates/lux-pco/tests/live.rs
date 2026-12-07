@@ -36,7 +36,7 @@ use lux_pco::{Error, OAuthApp, ReqwestHttp};
 /// one before its first TLS request — the same line every Lambda's `main` runs.
 /// Idempotent, so each test can call it without coordinating.
 fn install_tls() {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 }
 
 fn app() -> Option<OAuthApp> {
