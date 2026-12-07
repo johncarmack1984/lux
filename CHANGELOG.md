@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.18.6](https://github.com/johncarmack1984/lux/compare/v1.18.5...v1.18.6) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** clear 1 RustSec findings (pin-project-lite) ([#382](https://github.com/johncarmack1984/lux/issues/382)) ([a09eeb6](https://github.com/johncarmack1984/lux/commit/a09eeb6ac9492c8f46ff1641d33d10171ac314c7))
+* **deps:** clear 2 RustSec findings (serde_json) ([#386](https://github.com/johncarmack1984/lux/issues/386)) ([9d957eb](https://github.com/johncarmack1984/lux/commit/9d957ebe5172d7a3cdc855f67bc4ab4974eff345))
+* **deps:** move rustls to aws-lc-rs, since 0.23.48 deprecates its ring provider ([#387](https://github.com/johncarmack1984/lux/issues/387)) ([1a0f7ad](https://github.com/johncarmack1984/lux/commit/1a0f7adc66b41991c895e38d45abb29baa375048))
+
 ## [1.18.5](https://github.com/johncarmack1984/lux/compare/v1.18.4...v1.18.5) (2026-12-01)
 
 
