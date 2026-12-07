@@ -58,11 +58,9 @@ float_cmp_const = "warn"
 # needed). Bump a shared version in one place.
 [workspace.dependencies]
 tokio = "1.52"
-# `default-https-client` is deliberately off. Every AWS client in this
-# workspace is built explicitly with aws-smithy-http-client on rustls 0.23
-# (aws-lc-rs), and the bundled default drags in hyper-rustls 0.24 -> rustls
-# 0.21 -> rustls-webpki 0.101 purely for a server-side TLS acceptor type
-# nothing here uses. The rest of aws-config's defaults are kept verbatim.
+# `default-https-client` is off: every AWS client in this workspace is built
+# explicitly with aws-smithy-http-client on rustls 0.23 (aws-lc-rs). The rest
+# of aws-config's defaults are kept verbatim.
 aws-config = { version = "1", default-features = false, features = [
     "behavior-version-latest",
     "rt-tokio",
