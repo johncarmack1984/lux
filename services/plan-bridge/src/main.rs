@@ -179,8 +179,7 @@ fn env(key: &str) -> Result<String, Error> {
 }
 
 /// The AWS SDK's HTTP client, built explicitly rather than taken from
-/// `aws-config`'s default — same reasoning as `lux-apple-auth`: the bundled
-/// default drags in a second, older TLS stack for a type nothing here uses.
+/// `aws-config`'s default.
 fn aws_http_client() -> aws_smithy_runtime_api::client::http::SharedHttpClient {
     aws_smithy_http_client::Builder::new()
         .tls_provider(aws_smithy_http_client::tls::Provider::Rustls(

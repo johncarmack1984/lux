@@ -153,12 +153,6 @@ fn verify(public_key_hex: &str, timestamp: &str, body: &[u8], signature_hex: &st
 
 /// The AWS SDK's HTTP client, built explicitly rather than taken from
 /// `aws-config`'s default.
-///
-/// The bundled default pulls hyper-rustls 0.24 → rustls 0.21 →
-/// rustls-webpki 0.101 (four open advisories) for a server-side TLS acceptor
-/// type nothing here uses. Building the client ourselves on rustls 0.23 keeps
-/// exactly one TLS stack in the binary, and it is the same construction the
-/// desktop and node already use.
 fn aws_http_client() -> aws_smithy_runtime_api::client::http::SharedHttpClient {
     aws_smithy_http_client::Builder::new()
         .tls_provider(aws_smithy_http_client::tls::Provider::Rustls(
