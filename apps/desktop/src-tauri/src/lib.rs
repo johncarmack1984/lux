@@ -36,8 +36,9 @@ use tauri::Manager;
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub async fn run() {
     // rustls 0.23 (pulled by rumqttc + reqwest) needs a process-level crypto
-    // provider installed before any TLS use, or it panics. Install ring explicitly.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    // provider installed before any TLS use, or it panics. Install aws-lc-rs
+    // explicitly.
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 
     let builder = setup(tauri::Builder::default(), |app| {
         // Restore the last-rendered universe so a restart brings the light back

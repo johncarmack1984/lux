@@ -30,8 +30,8 @@ aws-config.workspace = true
 aws-sdk-cognitoidentityprovider = { version = "1", default-features = false, features = ["rt-tokio"] }
 aws-cognito-srp = "0.2.5"
 # Custom SDK HTTP client that trusts the bundled webpki (Mozilla) roots instead
-# of the platform native store, which is unreadable on iOS. Crypto on ring to
-# match the app's process-default provider (no aws-lc-sys C build).
+# of the platform native store, which is unreadable on iOS. Crypto on aws-lc-rs
+# to match the app's process-default provider.
 aws-smithy-http-client.workspace = true
 keyring = "4"
 # keyring's backing crate, named directly on every platform: session entries are
@@ -65,7 +65,7 @@ uuid = { version = "1.23.4", features = [
     "serde", # Enable serialization/deserialization of UUIDs
 ] }
 # Cloud-sync HTTP client to the lux-sync-api Function URL; shares the workspace
-# reqwest (rustls-no-provider, riding the app's process-default ring provider).
+# reqwest (rustls-no-provider, riding the app's process-default provider).
 reqwest.workspace = true
 # The native Sign in with Apple sheet (the workspace's one unsafe-FFI leaf).
 lux-apple-id = { path = "../../../crates/lux-apple-id" }
@@ -82,8 +82,8 @@ base64 = "0.23"
 # (remote control keeps using native MQTT + mutual TLS below).
 rumqttc = { version = "0.25", features = ["websocket"] }
 # rumqttc pulls rustls 0.23, which panics at runtime unless exactly one crypto
-# provider feature is enabled. The workspace pins ring; add the app's extra
-# features here (no cmake / aws-lc-sys C build).
+# provider feature is enabled. The workspace pins aws-lc-rs; add the app's
+# extra features here.
 rustls = { workspace = true, features = ["logging", "std", "tls12"] }
 tauri-plugin-process = "2"
 gethostname = "1.1.0"

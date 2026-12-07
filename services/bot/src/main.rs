@@ -162,7 +162,7 @@ fn verify(public_key_hex: &str, timestamp: &str, body: &[u8], signature_hex: &st
 fn aws_http_client() -> aws_smithy_runtime_api::client::http::SharedHttpClient {
     aws_smithy_http_client::Builder::new()
         .tls_provider(aws_smithy_http_client::tls::Provider::Rustls(
-            aws_smithy_http_client::tls::rustls_provider::CryptoMode::Ring,
+            aws_smithy_http_client::tls::rustls_provider::CryptoMode::AwsLc,
         ))
         .build_https()
 }
