@@ -3478,7 +3478,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "lux"
-version = "1.18.5"
+version = "1.18.6"
 dependencies = [
  "apple-native-keyring-store",
  "aws-cognito-srp",
