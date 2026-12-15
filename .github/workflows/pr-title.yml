@@ -1,0 +1,28 @@
+name: pr-title
+
+# PRs squash-merge, so a PR's title becomes the commit release-please reads on
+# main to pick the next version and write the changelog. A title that is not a
+# Conventional Commit drops out of both, so check it while the PR is open.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  conventional-commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Title is a Conventional Commit
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types='feat|fix|perf|refactor|revert|docs|style|test|build|ci|chore'
+          if grep -Eq "^($types)(\([a-z0-9._/-]+\))?!?: [^ ]" <<<"$TITLE"; then
+            echo "ok: $TITLE"
+          else
+            echo "::error::PR title is not a Conventional Commit: \"$TITLE\". Write type(scope): summary, with type one of ${types//|/, }."
+            exit 1
+          fi

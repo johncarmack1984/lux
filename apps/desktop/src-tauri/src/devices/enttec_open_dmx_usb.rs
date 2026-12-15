@@ -1,8 +1,6 @@
 use crate::lock::LockPolicy;
-use libftd2xx::DeviceInfo;
-use libftd2xx::DeviceType;
 use libftd2xx::FtStatus;
-use libftd2xx::{DeviceStatus, Ftdi, FtdiCommon, StopBits};
+use libftd2xx::{Ftdi, FtdiCommon, StopBits};
 use serde::ser::SerializeTuple;
 use serde::{Serialize, Serializer};
 use std::sync::{Arc, Mutex};
@@ -39,19 +37,12 @@ impl Serialize for Buffer {
 }
 
 /// This struct represents an Enttec Open DMX Interface. To create a new instance use the `new()` method or construct it "by hand".
-#[allow(dead_code)]
 #[derive(Debug, Clone)]
 pub struct EnttecOpenDMX {
     /// FTDI device
     ftdi: Option<Arc<Mutex<Ftdi>>>,
     /// buffer which can be written
     buffer: Buffer,
-    /// defaults to "EnttecOpenDMX"
-    name: String,
-    /// initial device status
-    status: DeviceStatus,
-    /// initial device info
-    info: DeviceInfo,
 }
 
 impl EnttecOpenDMX {
@@ -61,10 +52,9 @@ impl EnttecOpenDMX {
     ///
     /// [libftd2xx]: https://crates.io/crates/libftd2xx
     pub fn new() -> Result<EnttecOpenDMX, String> {
-        let device_name = String::from("EnttecOpenDMX");
         log::trace!("Creating new EnttecOpenDMX instance");
 
-        let ft = match Ftdi::new() {
+        let ftdi = match Ftdi::new() {
             Ok(ftdi) => {
                 log::trace!("Ftdi::new() succeeded");
                 Some(Arc::new(Mutex::new(ftdi)))
@@ -76,39 +66,10 @@ impl EnttecOpenDMX {
             }
         };
 
-        if let Some(ref ft) = ft {
-            let mut ftdi = ft.lock_or_recover();
-            let device_info = ftdi.device_info().map_err(|e| format!("{:?}", e))?;
-            let ftdi_status = ftdi.status().map_err(|e| format!("{:?}", e))?;
-
-            Ok(EnttecOpenDMX {
-                ftdi: Some(ft.clone()),
-                buffer: Buffer([0; BUF_SIZE]),
-                name: device_name,
-                status: ftdi_status,
-                info: device_info,
-            })
-        } else {
-            Ok(EnttecOpenDMX {
-                ftdi: None,
-                buffer: Buffer([0; BUF_SIZE]),
-                name: device_name,
-                status: DeviceStatus {
-                    ammount_in_rx_queue: 0,
-                    ammount_in_tx_queue: 0,
-                    event_status: 0,
-                },
-                info: DeviceInfo {
-                    port_open: false,
-                    speed: None,
-                    device_type: DeviceType::Unknown,
-                    vendor_id: 0,
-                    product_id: 0,
-                    serial_number: String::from(""),
-                    description: String::from(""),
-                },
-            })
-        }
+        Ok(EnttecOpenDMX {
+            ftdi,
+            buffer: Buffer([0; BUF_SIZE]),
+        })
     }
 
     /// Opens the connection with the Interface.
@@ -130,14 +91,8 @@ impl EnttecOpenDMX {
     }
 
     /// Allows too set the whole state of the universe at once.
-    #[allow(dead_code)]
     pub fn set_buffer(&mut self, buf: [u8; BUF_SIZE]) {
         self.buffer = Buffer(buf);
-    }
-
-    /// Allows to set the whole state of the universe at once to 0.
-    pub fn _blackout(&mut self) {
-        self.buffer = Buffer([0; BUF_SIZE]);
     }
 
     /// Renders the current buffer
@@ -160,7 +115,6 @@ impl EnttecOpenDMX {
     }
 
     /// Closes an open connection.
-    #[allow(dead_code)]
     pub fn close(&mut self) -> Result<(), FtStatus> {
         if let Some(ft) = self.ftdi.as_ref() {
             let mut ftdi = ft.lock_or_recover();

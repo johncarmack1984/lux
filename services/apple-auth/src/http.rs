@@ -316,18 +316,16 @@ pub(crate) async fn first_link(
         }
     };
 
-    if let Err(e) = store::put_link(
-        ctx,
-        &identity.sub,
-        &user.username,
-        &user.sub,
-        &apple_refresh,
+    let link = store::NewLink {
+        apple_sub: &identity.sub,
+        username: &user.username,
+        sub: &user.sub,
+        apple_refresh_token: &apple_refresh,
         apple_client_id,
-        email_seen.or(Some(email)),
+        email_seen: email_seen.or(Some(email)),
         name_seen,
-    )
-    .await
-    {
+    };
+    if let Err(e) = store::put_link(ctx, &link).await {
         tracing::error!("link write failed: {e}");
         return Err(internal());
     }
@@ -409,18 +407,16 @@ async fn link(ctx: &Arc<Ctx>, event: &UrlEvent) -> Result<Value, Error> {
             }
         };
 
-    if let Err(e) = store::put_link(
-        ctx,
-        &identity.sub,
-        &user.username,
-        &user.sub,
-        &apple_refresh,
-        ctx.apple.bundle_id(),
-        identity.email.as_deref(),
-        req.full_name.as_deref(),
-    )
-    .await
-    {
+    let link = store::NewLink {
+        apple_sub: &identity.sub,
+        username: &user.username,
+        sub: &user.sub,
+        apple_refresh_token: &apple_refresh,
+        apple_client_id: ctx.apple.bundle_id(),
+        email_seen: identity.email.as_deref(),
+        name_seen: req.full_name.as_deref(),
+    };
+    if let Err(e) = store::put_link(ctx, &link).await {
         tracing::error!("link write failed: {e}");
         return reply(500, &error("internal"));
     }

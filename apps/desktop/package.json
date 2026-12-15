@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint src",
+    "lint": "eslint src --max-warnings 0",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
     "check:tauri-versions": "bun scripts/check-tauri-versions.mjs",

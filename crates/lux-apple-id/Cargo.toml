@@ -11,6 +11,9 @@ publish = false
 # wants fenced into one small, reviewable leaf crate — nothing else in the
 # workspace may write `unsafe`. The rest of the shared policy is restated here.
 
+# Cargo can't inherit [workspace.lints] and override one entry, so this crate
+# carries its own copy: the workspace's tables verbatim, except unsafe_code,
+# which the objc2 FFI needs. repo-policy's tests fail if the copy drifts.
 [lints.rust]
 unsafe_code = "allow"
 
@@ -19,6 +22,14 @@ unwrap_used = "deny"
 panic = "warn"
 todo = "warn"
 unimplemented = "warn"
+unreachable = "warn"
+panic_in_result_fn = "warn"
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_possible_wrap = "warn"
+cast_lossless = "warn"
+float_cmp = "warn"
+float_cmp_const = "warn"
 
 [target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
 objc2 = "0.6"
