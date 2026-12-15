@@ -75,20 +75,18 @@ pub async fn authorize(ctx: &Arc<Ctx>, event: &UrlEvent) -> Result<Value, Error>
         }
     };
 
-    if let Err(e) = store::create_pair(
-        ctx,
-        &pair_ref(&device_code),
-        &user_code,
-        &req.device_id,
-        &req.hostname,
-        &req.mac_tail,
-        &req.version,
-        &req.arch,
-        &egress,
-        i64::from(EXPIRES_SECS),
-    )
-    .await
-    {
+    let new = store::NewPair {
+        pair_ref: &pair_ref(&device_code),
+        user_code: &user_code,
+        device_id: &req.device_id,
+        hostname: &req.hostname,
+        mac_tail: &req.mac_tail,
+        version: &req.version,
+        arch: &req.arch,
+        pub_ip: &egress,
+        expires_in_secs: i64::from(EXPIRES_SECS),
+    };
+    if let Err(e) = store::create_pair(ctx, &new).await {
         tracing::error!("pair create failed: {e}");
         return reply(500, &error("internal"));
     }
@@ -362,18 +360,14 @@ pub async fn approve(ctx: &Arc<Ctx>, event: &UrlEvent) -> Result<Value, Error> {
 
     let universe = req.universe.unwrap_or(1);
     let name = req.name.as_deref().unwrap_or(&pair.hostname);
-    if let Err(e) = store::approve_pair(
-        ctx,
-        &req.pair_ref,
-        &pair,
-        &user.username,
-        &user.sub,
-        &req.setup_id,
+    let approval = store::Approval {
+        username: &user.username,
+        sub: &user.sub,
+        setup_id: &req.setup_id,
         universe,
-        name,
-    )
-    .await
-    {
+        device_name: name,
+    };
+    if let Err(e) = store::approve_pair(ctx, &req.pair_ref, &pair, &approval).await {
         // A concurrent approve (or expiry) losing the condition is a 409, not
         // an internal error — but we can't tell them apart cheaply; log both.
         tracing::warn!("pair approve rejected: {e}");

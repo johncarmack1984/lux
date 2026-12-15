@@ -9,7 +9,6 @@ mod cmd;
 mod colors;
 mod devices;
 mod endpoints;
-mod error;
 mod fixture;
 mod guest;
 mod lock;

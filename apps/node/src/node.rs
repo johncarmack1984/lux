@@ -256,17 +256,14 @@ pub async fn run(
             return Err("could not read sub from the id token".into());
         };
 
-        let terminated = run_connection(
-            &env,
-            &cfg,
-            &sink,
-            &mut rig,
-            &sub,
-            tokens.id,
-            &mut backoff_secs,
-            &mut sigterm,
-        )
-        .await;
+        let dial = Dial {
+            env: &env,
+            cfg: &cfg,
+            sub: &sub,
+            token: tokens.id,
+        };
+        let terminated =
+            run_connection(dial, &sink, &mut rig, &mut backoff_secs, &mut sigterm).await;
 
         if terminated {
             shutdown(&sink, &rig.universe);
@@ -305,17 +302,28 @@ async fn holding_look<T>(
     }
 }
 
-#[allow(clippy::too_many_arguments)] // one call site; a struct would be noise
+/// What one connection attempt dials: the endpoints, the node's config, and the
+/// identity it signs in as with a fresh ID token.
+struct Dial<'a> {
+    env: &'a Endpoints,
+    cfg: &'a NodeConfig,
+    sub: &'a str,
+    token: String,
+}
+
 async fn run_connection(
-    env: &Endpoints,
-    cfg: &NodeConfig,
+    dial: Dial<'_>,
     sink: &Output,
     rig: &mut Rig,
-    sub: &str,
-    token: String,
     backoff_secs: &mut u64,
     sigterm: &mut Signal,
 ) -> bool {
+    let Dial {
+        env,
+        cfg,
+        sub,
+        token,
+    } = dial;
     // Random per-session suffix: shares the peers' client-id prefix (the
     // authorizer allows it) and names this connection's presence card.
     let session = Uuid::new_v4().simple().to_string()[..8].to_owned();

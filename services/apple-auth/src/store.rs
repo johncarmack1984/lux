@@ -84,18 +84,30 @@ pub async fn get_reverse(ctx: &Ctx, sub: &str) -> Result<Option<String>, String>
         .and_then(|item| item.get("appleSub").and_then(|v| v.as_s().ok()).cloned()))
 }
 
+/// A link to write: the Apple identity, the Cognito user it signs in as, and the
+/// first-authorization extras Apple sends only once.
+pub struct NewLink<'a> {
+    pub apple_sub: &'a str,
+    pub username: &'a str,
+    pub sub: &'a str,
+    pub apple_refresh_token: &'a str,
+    /// The Apple `client_id` that minted `apple_refresh_token`.
+    pub apple_client_id: &'a str,
+    pub email_seen: Option<&'a str>,
+    pub name_seen: Option<&'a str>,
+}
+
 /// Write (or overwrite) both halves of a link transactionally.
-#[allow(clippy::too_many_arguments)]
-pub async fn put_link(
-    ctx: &Ctx,
-    apple_sub: &str,
-    username: &str,
-    sub: &str,
-    apple_refresh_token: &str,
-    apple_client_id: &str,
-    email_seen: Option<&str>,
-    name_seen: Option<&str>,
-) -> Result<(), String> {
+pub async fn put_link(ctx: &Ctx, link: &NewLink<'_>) -> Result<(), String> {
+    let NewLink {
+        apple_sub,
+        username,
+        sub,
+        apple_refresh_token,
+        apple_client_id,
+        email_seen,
+        name_seen,
+    } = *link;
     let mut forward: HashMap<String, AttributeValue> = HashMap::from([
         ("pk".into(), AttributeValue::S(forward_pk(apple_sub))),
         ("sk".into(), AttributeValue::S(LINK_SK.into())),
@@ -485,21 +497,35 @@ fn device_pk(sub: &str) -> String {
 
 const PAIR_SK: &str = "PAIR";
 
+/// A grant attempt to register: the box's self-description and where its
+/// request came from.
+pub struct NewPair<'a> {
+    /// The hex sha256 of the device code.
+    pub pair_ref: &'a str,
+    pub user_code: &'a str,
+    pub device_id: &'a str,
+    pub hostname: &'a str,
+    pub mac_tail: &'a str,
+    pub version: &'a str,
+    pub arch: &'a str,
+    pub pub_ip: &'a str,
+    pub expires_in_secs: i64,
+}
+
 /// Register a grant attempt: the `PAIR#` item and its `PAIRIP#` pending-list
-/// row, transactionally. `pair_ref` is the hex sha256 of the device code.
-#[allow(clippy::too_many_arguments)]
-pub async fn create_pair(
-    ctx: &Ctx,
-    pair_ref: &str,
-    user_code: &str,
-    device_id: &str,
-    hostname: &str,
-    mac_tail: &str,
-    version: &str,
-    arch: &str,
-    pub_ip: &str,
-    expires_in_secs: i64,
-) -> Result<(), String> {
+/// row, transactionally.
+pub async fn create_pair(ctx: &Ctx, new: &NewPair<'_>) -> Result<(), String> {
+    let NewPair {
+        pair_ref,
+        user_code,
+        device_id,
+        hostname,
+        mac_tail,
+        version,
+        arch,
+        pub_ip,
+        expires_in_secs,
+    } = *new;
     let created_at = now_millis();
     let expires_at = created_at + expires_in_secs * 1000;
     // DynamoDB TTL is epoch seconds; keep expired rows a day for debugging.
@@ -705,20 +731,31 @@ pub async fn delete_devices(ctx: &Ctx, sub: &str) -> Result<usize, String> {
     }
 }
 
+/// Who approved a pending grant, and what they bound it to.
+pub struct Approval<'a> {
+    pub username: &'a str,
+    pub sub: &'a str,
+    pub setup_id: &'a str,
+    pub universe: u16,
+    pub device_name: &'a str,
+}
+
 /// Approve a pending grant: bind it to the approver and the chosen setup,
 /// retire its pending-list row, and record the device in the owner's registry
 /// — one transaction. Fails (condition) if the grant isn't pending anymore.
-#[allow(clippy::too_many_arguments)]
 pub async fn approve_pair(
     ctx: &Ctx,
     pair_ref: &str,
     pair: &Pair,
-    username: &str,
-    sub: &str,
-    setup_id: &str,
-    universe: u16,
-    device_name: &str,
+    approval: &Approval<'_>,
 ) -> Result<(), String> {
+    let Approval {
+        username,
+        sub,
+        setup_id,
+        universe,
+        device_name,
+    } = *approval;
     let now = now_millis();
     let s = |v: &str| AttributeValue::S(v.into());
     let n = |v: i64| AttributeValue::N(v.to_string());

@@ -9,6 +9,7 @@ members = [
     "crates/lux-engine",
     "crates/lux-pco",
     "crates/lux-wire",
+    "crates/repo-policy",
     "services/apple-auth",
     "services/bot",
     "services/iot-authorizer",

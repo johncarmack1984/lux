@@ -1,0 +1,15 @@
+[package]
+name = "repo-policy"
+version = "0.0.0"
+description = "Repository rules checked as tests: lint suppression, lint inheritance, release switches, version stamps, tracked secrets, environment values in source, and dependency boundaries."
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+regex = "1.13"
+serde_json.workspace = true
+toml = "1.1"
