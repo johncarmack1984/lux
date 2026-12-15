@@ -235,17 +235,36 @@ mod tests {
     }
 
     #[test]
-    fn stream_terminated_bit_is_set_in_options() {
-        let cid = [0u8; 16];
-        let packet = build_packet(&cid, 1, 100, "lux", &[255, 128], 0);
-        assert_eq!(packet[112], 0, "options byte should start at 0");
-        // Simulate what terminate() does:
-        let mut terminated = packet;
-        terminated[112] |= 0x40;
-        assert_eq!(terminated[112], 0x40, "Stream_Terminated bit should be set");
-        // Channel data preserved.
-        assert_eq!(terminated[126], 255);
-        assert_eq!(terminated[127], 128);
+    fn terminate_sends_three_stream_terminated_packets_carrying_the_look() {
+        let rx = UdpSocket::bind((Ipv4Addr::LOCALHOST, 0)).expect("bind receiver");
+        rx.set_read_timeout(Some(std::time::Duration::from_millis(400)))
+            .expect("receive timeout");
+        let mut sink =
+            SacnSink::new(7, Some(Ipv4Addr::LOCALHOST), DEFAULT_PRIORITY, "lux").expect("sink");
+        sink.dest = SocketAddrV4::new(Ipv4Addr::LOCALHOST, rx.local_addr().expect("addr").port());
+        let look = [10u8, 20, 30];
+        let mut buf = [0u8; PACKET_LEN];
+
+        sink.render(&look).expect("render");
+        let n = rx.recv(&mut buf).expect("the render packet");
+        let render = buf[..n].to_vec();
+        assert_eq!(render[112], 0, "a data packet sets no options");
+
+        sink.terminate(&look);
+        let mut packets = Vec::new();
+        while let Ok(n) = rx.recv(&mut buf) {
+            packets.push(buf[..n].to_vec());
+        }
+        assert_eq!(packets.len(), 3, "E1.31-2018 §6.2.6 asks for three");
+        let mut sequence = render[111];
+        for packet in &packets {
+            sequence = sequence.wrapping_add(1);
+            assert_eq!(packet[112], 0x40, "Stream_Terminated, and no other option");
+            assert_eq!(packet[111], sequence, "the sequence keeps counting");
+            for i in (0..PACKET_LEN).filter(|i| *i != 111 && *i != 112) {
+                assert_eq!(packet[i], render[i], "byte {i} differs from a data packet");
+            }
+        }
     }
 
     #[test]
