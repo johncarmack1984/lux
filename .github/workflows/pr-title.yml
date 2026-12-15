@@ -20,7 +20,7 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
           types='feat|fix|perf|refactor|revert|docs|style|test|build|ci|chore'
-          if printf '%s' "$TITLE" | grep -Eq "^($types)(\([a-z0-9._/-]+\))?!?: [^ ]"; then
+          if grep -Eq "^($types)(\([a-z0-9._/-]+\))?!?: [^ ]" <<<"$TITLE"; then
             echo "ok: $TITLE"
           else
             echo "::error::PR title is not a Conventional Commit: \"$TITLE\". Write type(scope): summary, with type one of ${types//|/, }."
