@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.18.7](https://github.com/johncarmack1984/lux/compare/v1.18.6...v1.18.7) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** clear 1 RustSec findings (ecdsa) ([#390](https://github.com/johncarmack1984/lux/issues/390)) ([a6f0c8d](https://github.com/johncarmack1984/lux/commit/a6f0c8dbdd9cd23f9f247b5215279344462e599e))
+* **deps:** clear 3 RustSec findings (serde, serde_core, serde_derive) ([#389](https://github.com/johncarmack1984/lux/issues/389)) ([4bf5dec](https://github.com/johncarmack1984/lux/commit/4bf5dec655b44a57fc2e9ebeb8e98b40dfa10a12))
+* **deps:** clear RUSTSEC-2026-0694 (ws_stream_tungstenite 0.15.0 -&gt; 0.15.1) ([#397](https://github.com/johncarmack1984/lux/issues/397)) ([37b91df](https://github.com/johncarmack1984/lux/commit/37b91dfdffe98bc67f942fc3fb78ce573af8c41a))
+
 ## [1.18.6](https://github.com/johncarmack1984/lux/compare/v1.18.5...v1.18.6) (2026-12-07)
 
 
