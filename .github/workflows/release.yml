@@ -55,7 +55,7 @@ jobs:
       # The authoritative gate is the `ci` job below, run against the exact
       # release commit before anything ships. skip-github-release in the config
       # keeps the action away from tagging — the cut step below owns that.
-      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
@@ -213,7 +213,7 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::735853783919:role/lux-release-signing
           aws-region: us-west-1
@@ -349,7 +349,7 @@ jobs:
 
       # Pull the updater signing key from AWS Secrets Manager via OIDC — no
       # long-lived AWS keys in GitHub. Written to a file so it never hits a log.
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::735853783919:role/lux-release-signing
           aws-region: us-west-1
@@ -558,7 +558,7 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.tag_name }}
 
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::735853783919:role/lux-terraform-apply
           aws-region: us-west-1
@@ -666,7 +666,7 @@ jobs:
       # The role is created by the terraform-apply job that just ran, so on the
       # very first release after it lands, STS may not see it instantly —
       # retry the assume instead of failing the release.
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::735853783919:role/lux-lambda-deploy
           aws-region: us-west-1
@@ -877,7 +877,7 @@ jobs:
       - run: bun install --frozen-lockfile
         working-directory: apps/desktop
 
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::735853783919:role/lux-release-signing
           aws-region: us-west-1
@@ -947,7 +947,7 @@ jobs:
           name: ios-ipa
           path: ${{ runner.temp }}
 
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::735853783919:role/lux-release-signing
           aws-region: us-west-1
@@ -1052,7 +1052,7 @@ jobs:
       - run: bun install --frozen-lockfile
         working-directory: apps/desktop
 
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::735853783919:role/lux-release-signing
           aws-region: us-west-1
@@ -1135,7 +1135,7 @@ jobs:
           name: mas-pkg
           path: ${{ runner.temp }}
 
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::735853783919:role/lux-release-signing
           aws-region: us-west-1
