@@ -55,7 +55,7 @@ jobs:
       # The authoritative gate is the `ci` job below, run against the exact
       # release commit before anything ships. skip-github-release in the config
       # keeps the action away from tagging — the cut step below owns that.
-      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
@@ -392,7 +392,7 @@ jobs:
       # the whole point of splitting this job — the artifacts must exist before
       # the backend is green, and be publishable only after. It still reports
       # artifactPaths and appVersion, which is everything publish-macos needs.
-      - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
+      - uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
         id: tauri
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ runner.temp }}/updater.key
