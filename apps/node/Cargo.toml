@@ -26,7 +26,7 @@ gethostname = "1.1.0"
 log = "^0.4.33"
 reqwest = { workspace = true }
 env_logger = "0.11"
-rpassword = "7"
+rpassword = "8"
 rumqttc = { version = "0.25", features = ["websocket"] }
 # rumqttc pulls rustls with no baked-in crypto provider; main() installs
 # aws-lc-rs as the process default (same as the Lambda services).
